@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inter Luxury Hotel — Addis Ababa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ivory:#F7F3EC;
+  --ivory2:#EDE8DF;
+  --ivory3:#DDD8CE;
+  --charcoal:#1C1A17;
+  --charcoal2:#2A2720;
+  --charcoal3:#3A3730;
+  --bronze:#B8860B;
+  --bronze-light:#D4A017;
+  --bronze-pale:#F0D88A;
+  --bronze-dark:#8B6508;
+  --warm-white:#FDFAF5;
+  --text-dark:#1C1A17;
+  --text-mid:#6B6456;
+  --text-light:#A09888;
+  --shadow:rgba(28,26,23,0.12);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--warm-white);color:var(--text-dark);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--ivory2)}
+::-webkit-scrollbar-thumb{background:var(--bronze);border-radius:3px}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s}
+nav.scrolled{background:rgba(247,243,236,0.97);backdrop-filter:blur(12px);padding:14px 48px;box-shadow:0 1px 0 rgba(184,134,11,0.15)}
+.nav-logo{display:flex;flex-direction:column;align-items:flex-start}
+.nav-logo-main{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;letter-spacing:1px;color:var(--charcoal);line-height:1}
+.nav-logo-sub{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--bronze);margin-top:3px}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-mid);text-decoration:none;transition:color 0.3s;font-weight:400}
+.nav-links a:hover{color:var(--bronze)}
+.nav-book{padding:11px 28px;background:var(--bronze);color:var(--warm-white);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:500;transition:all 0.3s}
+.nav-book:hover{background:var(--bronze-dark)}
+
+/* ===== HERO ===== */
+#hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 48px 80px}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(160deg,#2A2720 0%,#1C1A17 50%,#0E0D0B 100%)}
+.hero-geo{position:absolute;inset:0;overflow:hidden}
+.hero-geo::before{content:'';position:absolute;width:700px;height:700px;border:1px solid rgba(184,134,11,0.08);border-radius:50%;top:50%;left:60%;transform:translate(-50%,-50%)}
+.hero-geo::after{content:'';position:absolute;width:900px;height:900px;border:1px solid rgba(184,134,11,0.04);border-radius:50%;top:50%;left:60%;transform:translate(-50%,-50%)}
+.hero-grid{position:absolute;top:0;right:0;width:55%;height:100%;display:grid;grid-template-columns:1fr 1fr;gap:2px;opacity:0.35}
+.hero-grid-cell{background:var(--charcoal2)}
+.hero-grid-cell:nth-child(1){background:linear-gradient(135deg,#3A3730,#2A2720)}
+.hero-grid-cell:nth-child(2){background:linear-gradient(135deg,#B8860B15,#2A2720)}
+.hero-grid-cell:nth-child(3){background:linear-gradient(135deg,#2A2720,#3A3730)}
+.hero-grid-cell:nth-child(4){background:linear-gradient(135deg,#2A2720,#B8860B08)}
+.hero-line{position:absolute;top:0;bottom:0;left:48%;width:1px;background:linear-gradient(to bottom,transparent,rgba(184,134,11,0.3),transparent)}
+.hero-content{position:relative;z-index:2;max-width:600px}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.hero-eyebrow-line{width:40px;height:1px;background:var(--bronze)}
+.hero-eyebrow-text{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--bronze)}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(48px,6vw,80px);font-weight:400;color:var(--ivory);line-height:1.05;margin-bottom:6px}
+.hero-title em{font-style:italic;color:var(--bronze-light)}
+.hero-title-line2{font-family:'Playfair Display',serif;font-size:clamp(48px,6vw,80px);font-weight:300;color:var(--ivory);line-height:1.05;margin-bottom:28px;opacity:0.6}
+.hero-tagline{font-size:14px;color:rgba(247,243,236,0.55);letter-spacing:0.5px;line-height:1.8;margin-bottom:44px;max-width:420px}
+.hero-actions{display:flex;gap:16px;align-items:center}
+.btn-gold{padding:15px 40px;background:var(--bronze);color:var(--warm-white);font-size:10px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:500;transition:all 0.3s}
+.btn-gold:hover{background:var(--bronze-light)}
+.btn-ghost{padding:15px 40px;background:transparent;color:var(--ivory);font-size:10px;letter-spacing:3px;text-transform:uppercase;border:1px solid rgba(247,243,236,0.25);cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.3s}
+.btn-ghost:hover{border-color:rgba(247,243,236,0.5);background:rgba(247,243,236,0.05)}
+.hero-stats{position:absolute;right:48px;bottom:80px;z-index:2;display:flex;flex-direction:column;gap:24px;text-align:right}
+.hero-stat-num{font-family:'Playfair Display',serif;font-size:32px;color:var(--bronze-light);font-weight:400;line-height:1}
+.hero-stat-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(247,243,236,0.4);margin-top:3px}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2}
+.hero-scroll span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(247,243,236,0.3)}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(184,134,11,0.5),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:0.5;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.1)}}
+
+/* ===== BOOKING BAR ===== */
+#booking-bar{background:var(--charcoal);padding:0 48px}
+.booking-inner{display:flex;align-items:stretch;gap:0}
+.booking-field{flex:1;display:flex;flex-direction:column;padding:20px 28px;border-right:1px solid rgba(247,243,236,0.08);cursor:pointer;transition:background 0.3s}
+.booking-field:hover{background:rgba(247,243,236,0.04)}
+.booking-field:last-child{border-right:none}
+.booking-field-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--bronze);margin-bottom:4px}
+.booking-field-val{font-size:14px;color:var(--ivory2);font-weight:300}
+.booking-btn{padding:0 40px;background:var(--bronze);color:var(--warm-white);font-size:10px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:500;transition:all 0.3s}
+.booking-btn:hover{background:var(--bronze-light)}
+
+/* ===== ABOUT ===== */
+#about{display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+.about-visual{background:var(--charcoal2);position:relative;overflow:hidden;min-height:500px}
+.about-vis-inner{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;gap:2px}
+.about-vis-top{background:linear-gradient(135deg,var(--charcoal3) 0%,var(--charcoal) 100%);display:flex;align-items:center;justify-content:center}
+.about-vis-bot{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.about-vis-bot-cell{background:var(--charcoal3)}
+.about-vis-badge{position:absolute;bottom:40px;right:-1px;background:var(--bronze);padding:20px 28px;z-index:2}
+.about-vis-badge-num{font-family:'Playfair Display',serif;font-size:40px;color:var(--warm-white);line-height:1}
+.about-vis-badge-text{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:2px}
+.about-text{background:var(--ivory);padding:80px 64px;display:flex;flex-direction:column;justify-content:center}
+.section-kicker{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--bronze);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.section-kicker::before{content:'';width:30px;height:1px;background:var(--bronze)}
+.section-h{font-family:'Playfair Display',serif;font-size:clamp(32px,3vw,44px);font-weight:400;color:var(--charcoal);line-height:1.15;margin-bottom:24px}
+.section-h em{font-style:italic;color:var(--bronze)}
+.section-p{font-size:15px;color:var(--text-mid);line-height:1.9;margin-bottom:20px;font-weight:300}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.about-feat{display:flex;align-items:flex-start;gap:12px}
+.about-feat-icon{width:36px;height:36px;border:1px solid rgba(184,134,11,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.about-feat-icon svg{width:16px;height:16px;stroke:var(--bronze);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.about-feat-name{font-size:13px;color:var(--charcoal);font-weight:500;margin-bottom:2px}
+.about-feat-desc{font-size:11px;color:var(--text-light)}
+
+/* ===== ROOMS ===== */
+#rooms{padding:100px 48px;background:var(--warm-white)}
+.section-header-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px}
+.rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.room-card{background:var(--ivory2);overflow:hidden;position:relative;cursor:pointer}
+.room-card-img{height:260px;background:var(--charcoal2);position:relative;overflow:hidden}
+.room-card-img-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.room-card-img-pattern{position:absolute;inset:0;opacity:0.15;background-image:repeating-linear-gradient(45deg,var(--bronze) 0,var(--bronze) 1px,transparent 0,transparent 50%);background-size:12px 12px}
+.room-number{font-family:'Playfair Display',serif;font-size:80px;font-weight:700;color:rgba(184,134,11,0.08);position:absolute;right:16px;bottom:-10px;line-height:1}
+.room-card-body{padding:28px 28px 32px}
+.room-type{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--bronze);margin-bottom:8px}
+.room-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;color:var(--charcoal);margin-bottom:10px}
+.room-desc{font-size:13px;color:var(--text-mid);line-height:1.7;margin-bottom:20px;font-weight:300}
+.room-amenities{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.room-amenity{padding:4px 10px;border:1px solid rgba(184,134,11,0.2);font-size:10px;color:var(--text-mid);letter-spacing:0.5px}
+.room-footer{display:flex;align-items:center;justify-content:space-between}
+.room-price{font-family:'Playfair Display',serif;font-size:26px;color:var(--charcoal)}
+.room-price span{font-size:11px;color:var(--text-light);font-family:'Outfit',sans-serif;font-weight:300}
+.room-btn{padding:9px 20px;background:var(--charcoal);color:var(--ivory);font-size:9px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.3s}
+.room-btn:hover{background:var(--bronze)}
+
+/* ===== AMENITIES STRIP ===== */
+#amenities{background:var(--charcoal);padding:80px 48px}
+.amenities-row{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin-top:56px}
+.amenity-tile{padding:32px 24px;background:rgba(247,243,236,0.03);text-align:center;border:1px solid rgba(247,243,236,0.05);transition:all 0.3s}
+.amenity-tile:hover{background:rgba(184,134,11,0.08);border-color:rgba(184,134,11,0.2)}
+.amenity-ico{width:44px;height:44px;margin:0 auto 16px;border:1px solid rgba(184,134,11,0.25);display:flex;align-items:center;justify-content:center}
+.amenity-ico svg{width:20px;height:20px;stroke:var(--bronze-light);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.amenity-name{font-size:12px;color:var(--ivory3);letter-spacing:0.5px;font-weight:400}
+
+/* ===== DINING ===== */
+#dining{display:grid;grid-template-columns:1fr 1fr}
+.dining-text{background:var(--charcoal2);padding:80px 64px;display:flex;flex-direction:column;justify-content:center}
+.dining-text .section-kicker{color:var(--bronze)}
+.dining-text .section-h{color:var(--ivory)}
+.dining-text .section-p{color:rgba(247,243,236,0.55)}
+.dining-venues{display:flex;flex-direction:column;gap:2px;margin-top:36px}
+.dining-venue{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:rgba(247,243,236,0.04);border-left:2px solid transparent;transition:all 0.3s;cursor:pointer}
+.dining-venue:hover{border-left-color:var(--bronze);background:rgba(184,134,11,0.06)}
+.dv-name{font-family:'Playfair Display',serif;font-size:17px;color:var(--ivory);font-weight:400}
+.dv-type{font-size:10px;color:var(--text-light);letter-spacing:1px;margin-top:2px}
+.dv-arrow{color:var(--bronze);font-size:18px;opacity:0;transition:opacity 0.3s}
+.dining-venue:hover .dv-arrow{opacity:1}
+.dining-visual{background:var(--charcoal);position:relative;overflow:hidden;min-height:500px;display:flex;align-items:center;justify-content:center}
+.dining-vis-pattern{position:absolute;inset:0;opacity:0.06;background-image:radial-gradient(var(--bronze) 1px,transparent 1px);background-size:28px 28px}
+.dining-vis-text{font-family:'Playfair Display',serif;font-size:80px;font-weight:700;color:rgba(184,134,11,0.06);text-align:center;line-height:1;position:relative;z-index:1;writing-mode:vertical-rl;text-orientation:mixed;padding:40px 0}
+
+/* ===== EVENTS ===== */
+#events{padding:100px 48px;background:var(--ivory)}
+.events-grid{display:grid;grid-template-columns:2fr 1fr;gap:2px;margin-top:56px}
+.event-main{background:var(--charcoal);padding:56px;position:relative;overflow:hidden}
+.event-main-pattern{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(0deg,var(--bronze) 0,var(--bronze) 1px,transparent 0,transparent 40px),repeating-linear-gradient(90deg,var(--bronze) 0,var(--bronze) 1px,transparent 0,transparent 40px)}
+.event-main-content{position:relative;z-index:1}
+.event-main .section-kicker{color:var(--bronze)}
+.event-main .section-h{color:var(--ivory);font-size:36px}
+.event-main-p{font-size:14px;color:rgba(247,243,236,0.55);line-height:1.8;margin-bottom:32px;font-weight:300}
+.event-halls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.event-hall{padding:16px;background:rgba(247,243,236,0.05);border:1px solid rgba(247,243,236,0.08)}
+.event-hall-name{font-size:13px;color:var(--ivory);margin-bottom:4px;font-weight:400}
+.event-hall-cap{font-size:11px;color:var(--bronze-light);letter-spacing:1px}
+.event-side{display:flex;flex-direction:column;gap:2px}
+.event-side-card{flex:1;background:var(--ivory2);padding:36px;display:flex;flex-direction:column;justify-content:space-between}
+.event-side-card:first-child{background:var(--bronze);color:var(--warm-white)}
+.event-side-card:first-child .esc-label{color:rgba(255,255,255,0.7)}
+.esc-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);margin-bottom:8px}
+.esc-num{font-family:'Playfair Display',serif;font-size:44px;line-height:1;color:var(--charcoal)}
+.event-side-card:first-child .esc-num{color:var(--warm-white)}
+.esc-desc{font-size:12px;color:var(--text-mid);margin-top:8px;font-weight:300}
+.event-side-card:first-child .esc-desc{color:rgba(255,255,255,0.65)}
+
+/* ===== LOCATION ===== */
+#location{display:grid;grid-template-columns:1fr 1fr}
+.location-info{background:var(--warm-white);padding:80px 64px;display:flex;flex-direction:column;justify-content:center}
+.location-map{background:var(--charcoal2);position:relative;overflow:hidden;min-height:480px}
+.map-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(6,1fr);gap:1px;background:rgba(184,134,11,0.06)}
+.map-cell{background:var(--charcoal3);opacity:0.5}
+.map-marker{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px}
+.map-marker-dot{width:16px;height:16px;background:var(--bronze);border-radius:50%;box-shadow:0 0 0 6px rgba(184,134,11,0.2),0 0 0 12px rgba(184,134,11,0.08);animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 6px rgba(184,134,11,0.2),0 0 0 12px rgba(184,134,11,0.08)}50%{box-shadow:0 0 0 10px rgba(184,134,11,0.15),0 0 0 20px rgba(184,134,11,0.04)}}
+.map-label{background:var(--bronze);color:var(--warm-white);padding:8px 16px;font-size:11px;letter-spacing:1px;white-space:nowrap}
+.near-items{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+.near-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--ivory3)}
+.near-item:last-child{border-bottom:none}
+.near-name{font-size:13px;color:var(--charcoal)}
+.near-dist{font-size:11px;color:var(--bronze);letter-spacing:1px}
+
+/* ===== TESTIMONIALS ===== */
+#reviews{padding:100px 48px;background:var(--ivory2)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:56px}
+.review-card{background:var(--warm-white);padding:36px}
+.review-stars{display:flex;gap:4px;margin-bottom:20px}
+.review-stars span{color:var(--bronze);font-size:14px}
+.review-text{font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--charcoal);line-height:1.7;margin-bottom:24px;font-weight:400}
+.review-author{display:flex;align-items:center;gap:12px}
+.review-avatar{width:38px;height:38px;border-radius:50%;background:var(--charcoal2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--bronze-pale);font-weight:500}
+.review-name{font-size:13px;color:var(--charcoal);font-weight:500}
+.review-country{font-size:11px;color:var(--text-light)}
+
+/* ===== CONTACT / CTA ===== */
+#contact{background:var(--charcoal);padding:100px 48px;text-align:center;position:relative;overflow:hidden}
+.contact-bg{position:absolute;inset:0;opacity:0.03;background-image:radial-gradient(var(--bronze) 1px,transparent 1px);background-size:32px 32px}
+.contact-content{position:relative;z-index:1;max-width:660px;margin:0 auto}
+.contact-content .section-kicker{justify-content:center;color:var(--bronze)}
+.contact-h{font-family:'Playfair Display',serif;font-size:clamp(36px,4vw,56px);font-weight:400;color:var(--ivory);margin-bottom:20px;line-height:1.1}
+.contact-h em{font-style:italic;color:var(--bronze-light)}
+.contact-p{font-size:14px;color:rgba(247,243,236,0.5);line-height:1.8;margin-bottom:44px;font-weight:300}
+.contact-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.contact-info-row{display:flex;justify-content:center;gap:48px;margin-top:56px;padding-top:48px;border-top:1px solid rgba(247,243,236,0.08)}
+.contact-info-item{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ci-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(247,243,236,0.3)}
+.ci-val{font-size:14px;color:var(--ivory2);font-weight:300}
+
+/* ===== FOOTER ===== */
+footer{background:var(--charcoal2);padding:36px 48px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(247,243,236,0.06)}
+.footer-logo{font-family:'Playfair Display',serif;font-size:18px;color:var(--bronze);letter-spacing:2px}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(247,243,236,0.3);text-decoration:none;transition:color 0.3s}
+.footer-links a:hover{color:var(--bronze)}
+.footer-copy{font-size:11px;color:rgba(247,243,236,0.2)}
+
+/* ===== BOOKING MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(28,26,23,0.92);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--warm-white);width:100%;max-width:520px;padding:48px;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:20px;right:20px;background:transparent;border:none;cursor:pointer;color:var(--text-mid);font-size:22px;line-height:1;padding:4px;transition:color 0.2s}
+.modal-close:hover{color:var(--bronze)}
+.modal-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:400;color:var(--charcoal);margin-bottom:4px}
+.modal-sub{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);margin-bottom:36px}
+.form-group{margin-bottom:20px}
+.form-label{display:block;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-mid);margin-bottom:8px;font-weight:500}
+.form-input{width:100%;padding:13px 16px;background:transparent;border:1px solid var(--ivory3);color:var(--text-dark);font-family:'Outfit',sans-serif;font-size:14px;outline:none;transition:border-color 0.3s;font-weight:300}
+.form-input:focus{border-color:var(--bronze)}
+.form-input::placeholder{color:var(--text-light)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.btn-modal{width:100%;padding:14px;background:var(--charcoal);color:var(--ivory);font-size:10px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:500;transition:all 0.3s;margin-top:8px}
+.btn-modal:hover{background:var(--bronze)}
+.success-note{display:none;text-align:center;padding:24px;background:rgba(184,134,11,0.06);border:1px solid rgba(184,134,11,0.2);margin-top:16px}
+.success-note p{font-size:13px;color:var(--bronze-dark)}
+
+/* ===== ANIMATIONS ===== */
+.fade-up{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up-delay-1{transition-delay:0.1s}
+.fade-up-delay-2{transition-delay:0.2s}
+.fade-up-delay-3{transition-delay:0.3s}
+.room-card:hover .room-card-img img{transform:scale(1.05)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    <div class="nav-logo-main">Inter Luxury Hotel</div>
+    <div class="nav-logo-sub">Addis Ababa · Ethiopia</div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#dining">Dining</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-book" onclick="openModal()">Reserve Now</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+  <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1800&q=80" 
+    style="width:100%;height:100%;object-fit:cover;opacity:0.35;">
+</div>
+  <div class="hero-geo"></div>
+  <div class="hero-grid">
+    <div class="hero-grid-cell"></div>
+    <div class="hero-grid-cell"></div>
+    <div class="hero-grid-cell"></div>
+    <div class="hero-grid-cell"></div>
+  </div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><div class="hero-eyebrow-line"></div><div class="hero-eyebrow-text">Five Star · Kazanchis, Addis Ababa</div></div>
+    <div class="hero-title">Where Addis Ababa<br><em>Meets Elegance</em></div>
+    <div class="hero-title-line2">Redefined</div>
+    <p class="hero-tagline">194 opulent rooms. 11 conference halls. World-class spa, rooftop pool, and three signature restaurants — in the heart of the city's most vibrant district.</p>
+    <div class="hero-actions">
+      <button class="btn-gold" onclick="openModal()">Book Your Stay</button>
+      <button class="btn-ghost" onclick="document.getElementById('rooms').scrollIntoView({behavior:'smooth'})">Explore Rooms</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hero-stat-num">194</div><div class="hero-stat-label">Luxury Rooms</div></div>
+    <div><div class="hero-stat-num">11</div><div class="hero-stat-label">Event Halls</div></div>
+    <div><div class="hero-stat-num">3</div><div class="hero-stat-label">Restaurants</div></div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- BOOKING BAR -->
+<div id="booking-bar">
+  <div class="booking-inner">
+    <div class="booking-field"><div class="booking-field-label">Check-in</div><div class="booking-field-val">Select Date</div></div>
+    <div class="booking-field"><div class="booking-field-label">Check-out</div><div class="booking-field-val">Select Date</div></div>
+    <div class="booking-field"><div class="booking-field-label">Guests</div><div class="booking-field-val">2 Adults</div></div>
+    <div class="booking-field"><div class="booking-field-label">Room Type</div><div class="booking-field-val">Any Room</div></div>
+    <button class="booking-btn" onclick="openModal()">Check Availability</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-vis-inner">
+      <div class="about-vis-top" style="overflow:hidden;position:relative">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=900&q=80" 
+          style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+        <div style="position:absolute;inset:0;background:rgba(28,26,23,0.35)"></div>
+        <div style="position:relative;z-index:1;text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:56px;font-weight:700;color:rgba(240,216,138,0.25);line-height:1">ILH</div>
+          <div style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(240,216,138,0.6);margin-top:8px">Est. 2008</div>
+        </div>
+      </div>
+      <div class="about-vis-bot">
+        <div class="about-vis-bot-cell" style="overflow:hidden;position:relative">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" 
+            style="width:100%;height:100%;object-fit:cover;opacity:0.7;">
+        </div>
+        <div class="about-vis-bot-cell" style="overflow:hidden;position:relative">
+          <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=600&q=80" 
+            style="width:100%;height:100%;object-fit:cover;opacity:0.7;">
+        </div>
+      </div>
+    </div>
+    <div class="about-vis-badge">
+      <div class="about-vis-badge-num">5★</div>
+      <div class="about-vis-badge-text">Luxury Hotel</div>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="section-kicker fade-up">Our Story</div>
+    <h2 class="section-h fade-up fade-up-delay-1">A <em>Legacy</em> of Refined<br>Hospitality</h2>
+    <p class="section-p fade-up fade-up-delay-2">Since 2008, Inter Luxury Hotel has stood as Addis Ababa's premier address for discerning travellers and distinguished guests. Nestled in the vibrant Kazanchis district, minutes from the UNECA Conference Center, we blend Ethiopian warmth with international standards.</p>
+    <p class="section-p fade-up fade-up-delay-2">With 194 opulent rooms across 10 floors, our hotel offers panoramic city views, world-class amenities, and multilingual staff dedicated to your every comfort.</p>
+    <div class="about-features fade-up fade-up-delay-3">
+      <div class="about-feat">
+        <div class="about-feat-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <div><div class="about-feat-name">194 Rooms</div><div class="about-feat-desc">Suites, Deluxe & Standard</div></div>
+      </div>
+      <div class="about-feat">
+        <div class="about-feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div><div class="about-feat-name">24/7 Service</div><div class="about-feat-desc">Always at your disposal</div></div>
+      </div>
+      <div class="about-feat">
+        <div class="about-feat-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div><div class="about-feat-name">Multilingual Staff</div><div class="about-feat-desc">English, Amharic & more</div></div>
+      </div>
+      <div class="about-feat">
+        <div class="about-feat-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="about-feat-name">Prime Location</div><div class="about-feat-desc">5 min from UNECA</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="section-header-row">
+    <div>
+      <div class="section-kicker fade-up">Accommodation</div>
+      <h2 class="section-h fade-up fade-up-delay-1" style="font-size:clamp(30px,3vw,44px)">Rooms &amp; <em>Suites</em></h2>
+    </div>
+    <button class="btn-gold fade-up" onclick="openModal()">View All Rooms</button>
+  </div>
+  <div class="rooms-grid">
+    <div class="room-card fade-up">
+      <div class="room-card-img" style="overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80" 
+          style="width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;">
+        <div class="room-number">01</div>
+      </div>
+      <div class="room-card-body">
+        <div class="room-type">Standard Room</div>
+        <div class="room-name">Classic Comfort</div>
+        <div class="room-desc">Elegantly appointed rooms with city views, spa bath, flat-screen Smart TV, minibar and high-speed WiFi.</div>
+        <div class="room-amenities">
+          <span class="room-amenity">King Bed</span>
+          <span class="room-amenity">City View</span>
+          <span class="room-amenity">Spa Bath</span>
+          <span class="room-amenity">Netflix</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">$103 <span>/ night</span></div>
+          <button class="room-btn" onclick="openModal()">Book</button>
+        </div>
+      </div>
+    </div>
+    <div class="room-card fade-up fade-up-delay-1">
+      <div class="room-card-img" style="overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80" 
+          style="width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;">
+        <div class="room-number">02</div>
+        <div style="position:absolute;top:16px;left:16px;background:var(--bronze);padding:4px 10px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:white">Popular</div>
+      </div>
+      <div class="room-card-body">
+        <div class="room-type">Deluxe Room</div>
+        <div class="room-name">Deluxe Twin</div>
+        <div class="room-desc">Spacious twin configuration with balcony, in-room safe, laptop workspace and premium minibar service.</div>
+        <div class="room-amenities">
+          <span class="room-amenity">Twin Beds</span>
+          <span class="room-amenity">Balcony</span>
+          <span class="room-amenity">Safe</span>
+          <span class="room-amenity">Workspace</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">$135 <span>/ night</span></div>
+          <button class="room-btn" onclick="openModal()">Book</button>
+        </div>
+      </div>
+    </div>
+    <div class="room-card fade-up fade-up-delay-2">
+      <div class="room-card-img" style="overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80" 
+          style="width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;">
+        <div class="room-number">03</div>
+        <div style="position:absolute;top:16px;left:16px;background:var(--charcoal);padding:4px 10px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--bronze)">Suite</div>
+      </div>
+      <div class="room-card-body">
+        <div class="room-type">Executive Suite</div>
+        <div class="room-name">Penthouse Suite</div>
+        <div class="room-desc">Our finest accommodation. Panoramic Addis Ababa skyline views, separate lounge, jacuzzi and butler service.</div>
+        <div class="room-amenities">
+          <span class="room-amenity">Panoramic</span>
+          <span class="room-amenity">Jacuzzi</span>
+          <span class="room-amenity">Butler</span>
+          <span class="room-amenity">Lounge</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">$220 <span>/ night</span></div>
+          <button class="room-btn" onclick="openModal()">Book</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="amenities">
+  <div class="section-kicker fade-up" style="color:var(--bronze);justify-content:center;margin-bottom:12px">
+    <span style="width:30px;height:1px;background:var(--bronze);display:inline-block;margin-right:12px"></span>
+    Hotel Facilities
+  </div>
+  <h2 class="section-h fade-up" style="color:var(--ivory);text-align:center;font-size:clamp(28px,3vw,42px)">World-Class <em style="color:var(--bronze-light)">Amenities</em></h2>
+  <div class="amenities-row">
+    <div class="amenity-tile fade-up">
+      <div class="amenity-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <div class="amenity-name">Rooftop Pool</div>
+    </div>
+    <div class="amenity-tile fade-up fade-up-delay-1">
+      <div class="amenity-ico"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      <div class="amenity-name">Full-Service Spa</div>
+    </div>
+    <div class="amenity-tile fade-up fade-up-delay-2">
+      <div class="amenity-ico"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="amenity-name">Fitness Centre</div>
+    </div>
+    <div class="amenity-tile fade-up fade-up-delay-1">
+      <div class="amenity-ico"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+      <div class="amenity-name">Business Centre</div>
+    </div>
+    <div class="amenity-tile fade-up fade-up-delay-2">
+      <div class="amenity-ico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+      <div class="amenity-name">Shopping Mall</div>
+    </div>
+    <div class="amenity-tile fade-up fade-up-delay-3">
+      <div class="amenity-ico"><svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3m-4 12h8M16 8l4 4-4 4m4-4H8"/></svg></div>
+      <div class="amenity-name">Free Wi-Fi</div>
+    </div>
+  </div>
+</section>
+
+<!-- DINING -->
+<section id="dining">
+  <div class="dining-text">
+    <div class="section-kicker fade-up">Culinary Arts</div>
+    <h2 class="section-h fade-up fade-up-delay-1">Three <em>Signature</em><br>Dining Experiences</h2>
+    <p class="section-p fade-up fade-up-delay-2">From rooftop views with cocktails to poolside indulgence and formal dinner settings — our culinary team crafts extraordinary journeys through Ethiopian and international flavors.</p>
+    <div class="dining-venues fade-up fade-up-delay-3">
+      <div class="dining-venue">
+        <div><div class="dv-name">The Rooftop</div><div class="dv-type">Bar & Grill · Panoramic City Views</div></div>
+        <div class="dv-arrow">→</div>
+      </div>
+      <div class="dining-venue">
+        <div><div class="dv-name">Poolside Lounge</div><div class="dv-type">International Cuisine · Open Air</div></div>
+        <div class="dv-arrow">→</div>
+      </div>
+      <div class="dining-venue">
+        <div><div class="dv-name">The Grand Restaurant</div><div class="dv-type">Ethiopian & Continental · Formal Dining</div></div>
+        <div class="dv-arrow">→</div>
+      </div>
+      <div class="dining-venue">
+        <div><div class="dv-name">Coffee House</div><div class="dv-type">Ethiopian Specialty Coffee · Pastries</div></div>
+        <div class="dv-arrow">→</div>
+      </div>
+    </div>
+  </div>
+  <div class="dining-visual" style="overflow:hidden">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" 
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.45;">
+    <div class="dining-vis-pattern"></div>
+    <div class="dining-vis-text">DINE</div>
+    <div style="position:absolute;bottom:40px;left:40px;z-index:2">
+      <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(247,243,236,0.3);margin-bottom:8px">Open Daily</div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--bronze-light)">6:00 AM — 11:00 PM</div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="section-kicker fade-up" style="margin-bottom:8px">Events & Conferences</div>
+  <h2 class="section-h fade-up fade-up-delay-1" style="font-size:clamp(28px,3vw,42px);margin-bottom:56px">Your <em>Event</em>, Our Canvas</h2>
+  <div class="events-grid fade-up">
+    <div class="event-main">
+      <div class="event-main-pattern"></div>
+      <div class="event-main-content">
+        <div class="section-kicker" style="color:var(--bronze)">World-Class Facilities</div>
+        <h3 class="section-h" style="font-size:32px;color:var(--ivory)">11 Conference &amp; Event <em>Halls</em></h3>
+        <p class="event-main-p">From intimate boardroom meetings to grand international summits, Inter Luxury Hotel offers 13 meeting spaces equipped with state-of-the-art audiovisual technology, dedicated event staff, and bespoke catering.</p>
+        <button class="btn-gold" onclick="openModal()">Request a Quote</button>
+        <div class="event-halls">
+          <div class="event-hall"><div class="event-hall-name">Grand Ballroom</div><div class="event-hall-cap">Up to 800 guests</div></div>
+          <div class="event-hall"><div class="event-hall-name">Executive Boardroom</div><div class="event-hall-cap">Up to 30 guests</div></div>
+          <div class="event-hall"><div class="event-hall-name">Conference Suites</div><div class="event-hall-cap">50–200 guests each</div></div>
+          <div class="event-hall"><div class="event-hall-name">Breakout Rooms</div><div class="event-hall-cap">10–40 guests each</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="event-side">
+      <div class="event-side-card">
+        <div><div class="esc-label">Conference Halls</div><div class="esc-num">13</div></div>
+        <div class="esc-desc">Fully equipped with AV technology and dedicated support staff</div>
+      </div>
+      <div class="event-side-card">
+        <div><div class="esc-label">Max Capacity</div><div class="esc-num" style="color:var(--charcoal)">800</div></div>
+        <div class="esc-desc">Guests for gala dinners and international conferences</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="location-info">
+    <div class="section-kicker fade-up">Find Us</div>
+    <h2 class="section-h fade-up fade-up-delay-1">In the <em>Heart</em> of<br>Addis Ababa</h2>
+    <p class="section-p fade-up fade-up-delay-2">Located in the prestigious Kazanchis district on Tito Street, Inter Luxury Hotel places you at the center of Ethiopia's capital — steps from international organizations, business hubs, and cultural landmarks.</p>
+    <div class="near-items fade-up fade-up-delay-3">
+      <div class="near-item"><span class="near-name">UNECA Conference Center</span><span class="near-dist">5 min walk</span></div>
+      <div class="near-item"><span class="near-name">Meskel Square</span><span class="near-dist">10 min drive</span></div>
+      <div class="near-item"><span class="near-name">National Museum of Ethiopia</span><span class="near-dist">12 min drive</span></div>
+      <div class="near-item"><span class="near-name">Bole International Airport</span><span class="near-dist">15 min drive</span></div>
+      <div class="near-item"><span class="near-name">African Union HQ</span><span class="near-dist">8 min drive</span></div>
+    </div>
+  </div>
+  <div class="location-map">
+    <div class="map-grid" id="mapGrid"></div>
+    <div class="map-marker">
+      <div class="map-marker-dot"></div>
+      <div class="map-label">Inter Luxury Hotel</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div style="text-align:center">
+    <div class="section-kicker fade-up" style="justify-content:center">Guest Reviews</div>
+    <h2 class="section-h fade-up fade-up-delay-1" style="text-align:center;font-size:clamp(28px,3vw,42px)">What Our <em>Guests</em> Say</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <div class="review-text">"I really enjoyed my stay at the Inter Luxury Hotel. Good food, nice reception and great service. It was one of my best experiences travelling outside my country."</div>
+      <div class="review-author"><div class="review-avatar">MT</div><div><div class="review-name">M. Tadesse</div><div class="review-country">Verified Guest</div></div></div>
+    </div>
+    <div class="review-card fade-up fade-up-delay-1">
+      <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <div class="review-text">"Very clean rooms, very good breakfast. The staff — especially Migist — were incredibly hospitable. I will highly recommend this hotel to anyone coming to Addis Ababa."</div>
+      <div class="review-author"><div class="review-avatar">JK</div><div><div class="review-name">J. Kimani</div><div class="review-country">Kenya · Business Traveller</div></div></div>
+    </div>
+    <div class="review-card fade-up fade-up-delay-2">
+      <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <div class="review-text">"The rooftop pool is breathtaking. Central location, walking distance to the UNECA, and the breakfast buffet is exceptional. A true five-star experience in Addis."</div>
+      <div class="review-author"><div class="review-avatar">SR</div><div><div class="review-name">S. Rousseau</div><div class="review-country">France · Leisure</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-bg"></div>
+  <div class="contact-content">
+    <div class="section-kicker fade-up">Reserve Your Stay</div>
+    <h2 class="contact-h fade-up fade-up-delay-1">Begin Your <em>Journey</em><br>with Us</h2>
+    <p class="contact-p fade-up fade-up-delay-2">Experience the finest hospitality in Addis Ababa. Our reservations team is available 24 hours a day to craft your perfect stay — from a single night to an extended retreat.</p>
+    <div class="contact-actions fade-up fade-up-delay-3">
+      <button class="btn-gold" onclick="openModal()">Book Your Room</button>
+      <button class="btn-ghost">Request a Callback</button>
+    </div>
+    <div class="contact-info-row fade-up">
+      <div class="contact-info-item"><div class="ci-label">Phone</div><div class="ci-val">+251 115 180 444</div></div>
+      <div class="contact-info-item"><div class="ci-label">Address</div><div class="ci-val">Tito St, Kazanchis, Addis Ababa</div></div>
+      <div class="contact-info-item"><div class="ci-label">Check-in</div><div class="ci-val">2:00 PM</div></div>
+      <div class="contact-info-item"><div class="ci-label">Check-out</div><div class="ci-val">12:00 PM</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Inter Luxury Hotel</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Careers</a>
+    <a href="#">Press</a>
+  </div>
+  <div class="footer-copy">© 2024 Inter Luxury Hotel. Addis Ababa, Ethiopia.</div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Reserve Your Room</div>
+    <div class="modal-sub">Inter Luxury Hotel · Addis Ababa</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Check-in Date</label><input type="date" class="form-input" id="checkin"></div>
+      <div class="form-group"><label class="form-label">Check-out Date</label><input type="date" class="form-input" id="checkout"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Room Type</label>
+        <select class="form-input" style="cursor:pointer">
+          <option>Standard Room — $103/night</option>
+          <option>Deluxe Twin — $135/night</option>
+          <option>Executive Room — $180/night</option>
+          <option>Penthouse Suite — $220/night</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Guests</label>
+        <select class="form-input" style="cursor:pointer">
+          <option>1 Adult</option>
+          <option selected>2 Adults</option>
+          <option>2 Adults + 1 Child</option>
+          <option>2 Adults + 2 Children</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" placeholder="Your full name"></div>
+    <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="your@email.com"></div>
+    <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" class="form-input" placeholder="+251 ..."></div>
+    <div class="form-group"><label class="form-label">Special Requests</label><textarea class="form-input" rows="2" placeholder="Dietary needs, room preferences, late arrival..."></textarea></div>
+    <button class="btn-modal" onclick="submitBooking()">Confirm Reservation →</button>
+    <div class="success-note" id="successNote"><p>✓ Reservation received! Our team will contact you within 2 hours to confirm your booking.</p></div>
+  </div>
+</div>
+
+<script>
+// Map grid
+const mg = document.getElementById('mapGrid');
+for(let i=0;i<48;i++){const d=document.createElement('div');d.className='map-cell';d.style.opacity=(Math.random()*0.4+0.2).toString();mg.appendChild(d)}
+
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>60)
+})
+
+// Fade-up observer
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+},{threshold:0.1})
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el))
+
+// Modal
+window.openModal=()=>{document.getElementById('bookingModal').classList.add('open')}
+window.closeModal=()=>{document.getElementById('bookingModal').classList.remove('open')}
+document.getElementById('bookingModal').addEventListener('click',e=>{if(e.target===document.getElementById('bookingModal'))closeModal()})
+
+// Submit
+window.submitBooking=()=>{
+  document.getElementById('successNote').style.display='block'
+  setTimeout(closeModal,3000)
+}
+
+// Set default dates
+const today=new Date(),checkout=new Date(today);checkout.setDate(today.getDate()+2)
+document.getElementById('checkin').value=today.toISOString().split('T')[0]
+document.getElementById('checkout').value=checkout.toISOString().split('T')[0]
+</script>
+</body>
+</html>
